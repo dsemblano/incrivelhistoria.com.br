@@ -1,0 +1,17 @@
+# Created by trellis-cli v1.21.0
+# Documentation: https://roots.io/trellis/docs/vault/
+
+vault_mysql_root_password: LttJ6wRkQusgWDITSC0zcahV2MVqMNMLR7j2byFE9k1LloohHByQKJVbkxjfUNVx
+vault_wordpress_sites:
+  incrivelhistoria.com.br:
+    admin_password: qzN3Zdti74huouDe6Q9GdEaQ7NPb9fzw9SZuCGq0AjjLcFes0v5On9PwQavr4X69
+    env:
+      db_password: dytOobdIrmaRe7djfde1E2PeeegxbPNyVJlGqJeVmX0jta6M6nCdJAAK11yzLY1U
+      auth_key: GOOhiGeIpLNZYc5bwopewAK9fZHFUHWiokZEbtUwrfFEhn2XlA2iXOL9zbcnzrnB
+      secure_auth_key: gkYyhujy23uDI5dVLhpdAC90Peez1463xsZSUCVmd5za4mWAnTurxZGmydAGCnMc
+      logged_in_key: rN0H7VLCjuYQRdLZCusRze5xGecP01SDJAvUZ5XChjHzhIXzz8dYTITbmdXc6SiF
+      nonce_key: Ief3RswdbOrzhlR4QbNrCg3j1G9Cl1fBIMtZ3PzLgK5ay2tbqV2Wy1ScrwoR3LoJ
+      auth_salt: kFnr7m5IQXLxYzojoFpKAgmXA2XOC2i8k6Pge7Fy8xPfcEUX6FxOJteTRjnXR9AE
+      secure_auth_salt: cNOhhd9A8J6l9QjKOddj497nlP7mLaBuDuOQyO3IlJ9H4zifXAFv6DrmUGbsMls8
+      logged_in_salt: VvISOS4vsIPNA398ge4MhAUglELMT5v8dxZwaassWEWw0YrbIKdnXRF6hMeJW4Rw
+      nonce_salt: gDwn9r0S25Mx6VF6QrP9rMMRAHWblstTk5zc3OkN3Y2BFS3P8rtBSw0Y1j9R20DC

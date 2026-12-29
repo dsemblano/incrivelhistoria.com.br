@@ -1,0 +1,60 @@
+---
+- name: Fail if removed SSH variables are set
+  vars:
+    removed_vars: "{{ lookup('varnames', ssh_removed_vars_pattern, wantlist=True) }}"
+  fail:
+    msg: |
+      These variables have been replaced by `sshd_options_custom` and `ssh_options_custom`:
+      {{ removed_vars | join(', ') }}
+
+      Update your group_vars. See `roles/sshd/README.md`.
+  when: removed_vars | length > 0
+
+- name: Ensure latest SSH server and client are installed
+  apt:
+    name: "{{ item.key }}"
+    state: "{{ item.value }}"
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  loop: "{{ sshd_packages | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+  notify: restart ssh
+
+- name: Create the /run/sshd directory
+  file:
+    path: /run/sshd
+    state: directory
+
+- name: Get supported SSH key types
+  command: ssh -Q key
+  register: ssh_key_types
+  changed_when: false
+  check_mode: false
+
+- name: Generate ML-DSA host key
+  command: ssh-keygen -q -t mldsa44-ed25519 -N '' -f /etc/ssh/ssh_host_mldsa44_ed25519_key
+  args:
+    creates: /etc/ssh/ssh_host_mldsa44_ed25519_key
+  when: "'ssh-mldsa44-ed25519' in ssh_key_types.stdout_lines"
+  notify: restart ssh
+
+- name: Create a secure sshd_config
+  template:
+    src: "{{ sshd_config }}"
+    dest: /etc/ssh/sshd_config
+    mode: '0600'
+    validate: '/usr/sbin/sshd -T -f %s'
+  notify: restart ssh
+
+- name: Create a secure ssh_config
+  template:
+    src: "{{ ssh_config }}"
+    dest: /etc/ssh/ssh_config
+    mode: '0644'
+
+- name: Remove Diffie-Hellman moduli of size < 2000
+  lineinfile:
+    backup: yes
+    dest: /etc/ssh/moduli
+    regexp: ^(\d+\s){4}1
+    state: absent

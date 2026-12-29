@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+
+{% block main %}
+Host *
+{% for name, value in ssh_options.items() %}
+{% for item in [value] | flatten %}
+  {{ name }} {{ item | ternary('yes', 'no') if item is boolean else item }}
+{% endfor %}
+{% endfor %}
+{% endblock %}

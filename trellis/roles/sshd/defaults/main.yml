@@ -1,0 +1,59 @@
+---
+# sshd_config
+# ----------------------------
+sshd_config: sshd_config.j2
+
+# Only options that differ from OpenSSH's defaults. A list of algorithms that
+# begins with `-` is removed from OpenSSH's defaults instead of replacing them
+# (see `man sshd_config`), so new algorithms don't need to be added here.
+sshd_options_default:
+  AddressFamily: inet
+  AllowTcpForwarding: local
+  ClientAliveInterval: 600
+  DebianBanner: false
+  HostKeyAlgorithms: -*ecdsa*
+  KbdInteractiveAuthentication: false
+  KexAlgorithms: -ecdh-sha2-*,diffie-hellman-group14-sha256
+  LoginGraceTime: 30
+  MACs: -*sha1*,umac-64*,umac-128@openssh.com
+  PasswordAuthentication: "{{ sshd_password_authentication }}"
+  PermitRootLogin: "{{ sshd_permit_root_login }}"
+  PrintLastLog: false
+  PrintMotd: false
+  Subsystem: sftp internal-sftp
+  TCPKeepAlive: false
+  UsePAM: true
+
+sshd_options_custom: {}
+sshd_options: "{{ sshd_options_default | combine(sshd_options_custom) }}"
+
+sshd_password_authentication: false
+sshd_permit_root_login: true
+
+
+# ssh_config
+# ----------------------------
+ssh_config: ssh_config.j2
+
+ssh_options_default:
+  AddressFamily: inet
+  Compression: true
+  HostKeyAlgorithms: -*ecdsa*
+  IdentityFile:
+    - ~/.ssh/id_mldsa44_ed25519
+    - ~/.ssh/id_ed25519
+    - ~/.ssh/id_rsa
+  KbdInteractiveAuthentication: false
+  KexAlgorithms: -ecdh-sha2-*,diffie-hellman-group14-sha256
+  MACs: -*sha1*,umac-64*,umac-128@openssh.com
+  PasswordAuthentication: "{{ sshd_password_authentication }}"
+
+ssh_options_custom: {}
+ssh_options: "{{ ssh_options_default | combine(ssh_options_custom) }}"
+
+sshd_packages_default:
+  openssh-server: "{{ apt_security_package_state }}"
+  openssh-client: "{{ apt_security_package_state }}"
+
+sshd_packages_custom: {}
+sshd_packages: "{{ sshd_packages_default | combine(sshd_packages_custom) }}"

@@ -1,0 +1,4 @@
+env: development
+mysql_root_password: "{{ vault_mysql_root_password }}" # Define this variable in group_vars/development/vault.yml
+web_user: "{{ ansible_user | default ('web') }}"
+web_group: "{{ web_user }}"

@@ -1,0 +1,12 @@
+path: web/wp
+server:
+  docroot: web
+
+@development:
+  ssh: daniel@lima-incrivelhistoria-com-br
+  path: /srv/www/incrivelhistoria.com.br/current/web/wp
+
+@staging:
+  ssh: web@206.189.200.210/srv/www/incrivelhistoria.com.br/current
+@production:
+  ssh: web@138.197.111.180/srv/www/incrivelhistoria.com.br/current

@@ -1,0 +1,18 @@
+# Created by trellis-cli v1.21.0
+# Documentation: https://roots.io/trellis/docs/wordpress-sites/
+
+wordpress_sites:
+  incrivelhistoria.com.br:
+    site_hosts:
+    - canonical: incrivelhistoria.test
+      redirects:
+      - www.incrivelhistoria.test
+    local_path: ../site
+    admin_email: admin@incrivelhistoria.test
+    multisite:
+      enabled: false
+    ssl:
+      enabled: false
+      provider: self-signed
+    cache:
+      enabled: false

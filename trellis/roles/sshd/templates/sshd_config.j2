@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+
+{% block main %}
+{% for name, value in sshd_options.items() %}
+{% for item in [value] | flatten %}
+{{ name }} {{ item | ternary('yes', 'no') if item is boolean else item }}
+{% endfor %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,40 @@
+---
+- name: Check if deploy_initialize_before scripts exist
+  stat:
+    path: "{{ item }}"
+  delegate_to: localhost
+  register: deploy_initialize_before_paths
+  loop: "{{ deploy_initialize_before | default([]) }}"
+
+- include_tasks: "{{ include_path.item }}"
+  loop: "{{ deploy_initialize_before_paths.results }}"
+  loop_control:
+    loop_var: include_path
+  when: include_path.stat.exists
+  tags: deploy-initialize-before
+
+- name: Initialize
+  deploy_helper:
+    current_path: "{{ project_current_path }}"
+    path: "{{ project_root }}"
+    state: present
+
+# Facts aren't injected as top-level vars (inject_facts_as_vars = False), so
+# expose them as `deploy_helper` for the deploy role and deploy hooks.
+- name: Set deploy_helper
+  set_fact:
+    deploy_helper: "{{ ansible_facts['deploy_helper'] }}"
+
+- name: Check if deploy_initialize_after scripts exist
+  stat:
+    path: "{{ item }}"
+  delegate_to: localhost
+  register: deploy_initialize_after_paths
+  loop: "{{ deploy_initialize_after | default([]) }}"
+
+- include_tasks: "{{ include_path.item }}"
+  loop: "{{ deploy_initialize_after_paths.results }}"
+  loop_control:
+    loop_var: include_path
+  when: include_path.stat.exists
+  tags: deploy-initialize-after
