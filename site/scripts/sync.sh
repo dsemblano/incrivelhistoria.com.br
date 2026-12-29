@@ -10,8 +10,8 @@ DEVSITE="http://incrivelhistoria.test/"
 PRODDIR="web@138.197.111.180:/srv/www/incrivelhistoria.com.br/shared/uploads/"
 PRODSITE="https://incrivelhistoria.com.br"
 
-STAGDIR="web@206.189.200.210:/srv/www/nadaadd/shared/uploads/"
-STAGSITE="https://staging.http://addada"
+STAGDIR="web@162.243.64.129:/srv/www/incrivelhistoria.com.br/shared/uploads/"
+STAGSITE="https://staging.incrivelhistoria.com.br"
 
 LOCAL=false
 SKIP_DB=false
