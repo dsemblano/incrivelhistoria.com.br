@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "339d9cb4ffff9e344fb6cdda8e05042a",
+    "content-hash": "844ee89026af7075aca0f3d018a74e11",
     "packages": [
         {
             "name": "composer/installers",
@@ -1347,6 +1347,37 @@
                 "source": "https://plugins.svn.wordpress.org/regenerate-thumbnails"
             },
             "time": "2026-09-29T13:03:58+00:00"
+        },
+        {
+            "name": "wp-plugin/remove-category-url",
+            "version": "1.2.7",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/remove-category-url/",
+                "reference": "tags/1.2.7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/remove-category-url.1.2.7.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "Themeisle"
+                }
+            ],
+            "description": "Remove Category URL strips the /category/ base from your category URLs, turning something like /category/my-category/ into simply /my-category/.",
+            "homepage": "https://wordpress.org/plugins/remove-category-url/",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/remove-category-url/#developers",
+                "issues": "https://wordpress.org/support/plugin/remove-category-url",
+                "source": "https://plugins.svn.wordpress.org/remove-category-url"
+            },
+            "time": "2026-12-02T12:20:54+00:00"
         },
         {
             "name": "wp-plugin/wordpress-popular-posts",

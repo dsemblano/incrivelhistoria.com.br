@@ -1,17 +1,28 @@
+@php
+  $isHome = is_home() || is_front_page();
+  $logoTag = $isHome ? 'h1' : 'div';
+  $menuName = wp_get_nav_menu_name('primary_navigation') ?: __('Menu principal', 'sage');
+@endphp
+
 <header
   x-data="{ mobileOpen: false }"
   @keydown.escape.window="mobileOpen = false"
   class="banner sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur"
 >
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-    <a class="brand shrink-0 text-lg font-bold tracking-tight text-neutral-900" href="{{ home_url('/') }}">
-      {!! $siteName !!}
-    </a>
+    <{{ $logoTag }} id="logo" class="logo logos-header shrink-0">
+      <a
+        class="brand inline-flex items-center text-lg font-bold tracking-tight text-neutral-900"
+        href="{{ home_url('/') }}"
+      >
+        @include('partials.logo')
+      </a>
+    </{{ $logoTag }}>
 
     @if (! empty($primary_navigation))
       <nav
         class="nav-primary hidden md:flex md:items-center md:gap-1"
-        aria-label="{{ wp_get_nav_menu_name('primary_navigation') }}"
+        aria-label="{{ $menuName }}"
       >
         <ul class="nav flex items-center gap-1">
           @foreach ($primary_navigation as $item)
@@ -50,7 +61,11 @@
                       fill="currentColor"
                       aria-hidden="true"
                     >
-                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+                      <path
+                        fill-rule="evenodd"
+                        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                        clip-rule="evenodd"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -64,7 +79,7 @@
                   x-transition:leave="transition ease-in duration-100"
                   x-transition:leave-start="opacity-100 translate-y-0"
                   x-transition:leave-end="opacity-0 -translate-y-1"
-                  class="sub-menu absolute left-0 mt-1.5 w-60 rounded-lg border border-neutral-200 bg-white p-1.5 shadow-lg"
+                  class="sub-menu absolute left-0 z-50 mt-1.5 w-60 rounded-lg border border-neutral-200 bg-white p-1.5 shadow-lg"
                 >
                   @foreach ($item->children as $child)
                     <li class="{{ $child->classes ?? '' }}">
@@ -100,12 +115,29 @@
         :aria-expanded="mobileOpen.toString()"
         aria-controls="mobile-primary-menu"
         aria-label="Alternar menu principal"
-        class="inline-flex items-center justify-center rounded-md p-2 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 md:hidden"
+        class="inline-flex shrink-0 items-center justify-center rounded-md p-2 text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 md:hidden"
       >
-        <svg x-show="!mobileOpen" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg
+          x-show="!mobileOpen"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
-        <svg x-show="mobileOpen" x-cloak class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg
+          x-show="mobileOpen"
+          x-cloak
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
         </svg>
       </button>
@@ -118,13 +150,9 @@
       x-show="mobileOpen"
       x-trap.inert.noscroll="mobileOpen"
       x-cloak
-      @click.outside="mobileOpen = false"
       class="border-t border-neutral-200 bg-white md:hidden"
     >
-      <nav
-        class="mx-auto max-w-7xl px-4 py-3 sm:px-6"
-        aria-label="{{ wp_get_nav_menu_name('primary_navigation') }}"
-      >
+      <nav class="mx-auto max-w-7xl px-4 py-3 sm:px-6" aria-label="{{ $menuName }}">
         <ul class="space-y-1">
           @foreach ($primary_navigation as $item)
             @php
@@ -158,18 +186,18 @@
                       fill="currentColor"
                       aria-hidden="true"
                     >
-                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+                      <path
+                        fill-rule="evenodd"
+                        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                        clip-rule="evenodd"
+                      />
                     </svg>
                   </button>
                 @endif
               </div>
 
               @if ($hasChildren)
-                <ul
-                  x-show="subOpen"
-                  x-cloak
-                  class="mt-1 space-y-1 border-l border-neutral-200 pl-4"
-                >
+                <ul x-show="subOpen" x-cloak class="mt-1 space-y-1 border-l border-neutral-200 pl-4">
                   @foreach ($item->children as $child)
                     <li class="{{ $child->classes ?? '' }}">
                       <a

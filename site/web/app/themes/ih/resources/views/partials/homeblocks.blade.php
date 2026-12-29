@@ -1,5 +1,5 @@
 <div class="container mb-8 flex flex-col gap-4 lg:flex-row landscape:flex-row">
-    <section id="categorias" aria-label="Categorias em destaque" class="w-full lg:w-3/4 lg:pr-4 landscape:w-3/4 bg-green-300">
+    <section id="categorias" aria-label="Categorias em destaque" class="w-full lg:w-3/4 lg:pr-4 landscape:w-3/4">
         <x-home-destaques id="destaques" class="mb-8 w-full" />
         <x-home-curiosidadeslistas id="curiosidades-listas" class="my-4 w-full pb-4" />
         <x-home-categories-grid />
@@ -12,7 +12,7 @@
         </div>
     </section>
 
-    <aside aria-label="Widgets e tags" class="sidebar w-full lg:w-1/4 landscape:w-1/4 bg-yellow-300">
+    <aside aria-label="Widgets e tags" class="sidebar w-full lg:w-1/4 landscape:w-1/4">
         @include('sections.sidebar')
     </aside>
 </div>

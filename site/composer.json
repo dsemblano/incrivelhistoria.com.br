@@ -48,6 +48,7 @@
     "wp-plugin/reading-time-wp": "^2.0",
     "wp-plugin/redirection": "^5.10",
     "wp-plugin/regenerate-thumbnails": "^3.1",
+    "wp-plugin/remove-category-url": "^1.2",
     "wp-plugin/wordpress-popular-posts": "^7.4",
     "wp-plugin/wps-hide-login": "^1.9",
     "wp-theme/ipsum": "^1.0"

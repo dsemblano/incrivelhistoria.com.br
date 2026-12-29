@@ -5,11 +5,11 @@ wordpress_sites:
   incrivelhistoria.com.br:
     site_hosts:
     - canonical: staging.incrivelhistoria.com.br
-      redirects:
-      - www.staging.incrivelhistoria.com.br
+      # redirects:
+      # - www.staging.incrivelhistoria.com.br
     local_path: ../site
-    branch: main
-    repo: git@github.com:example/example.com.git
+    branch: dev
+    repo: git@github.com:dsemblano/incrivelhistoria.com.br.git
     repo_subtree_path: site
     multisite:
       enabled: false
