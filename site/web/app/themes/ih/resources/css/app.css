@@ -39,6 +39,13 @@
 }
 
 @layer base {
+  figure {
+    margin: 0 !important;
+  }
+}
+
+@layer base {
+  
   @font-face {
     font-family: "Jenson";
     src: url("../fonts/jenson/Jenson-Pro-Regular.otf") format("opentype");
@@ -110,6 +117,7 @@
 
   figure.wp-caption {
     width: 100% !important;
+    margin-bottom: 1rem !important;
   }
 
   figure.wp-caption:first-of-type {
