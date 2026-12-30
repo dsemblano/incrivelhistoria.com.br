@@ -16,7 +16,7 @@
 
 @endif
 
-<section class="gap-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-5 w-full lg:pr-8 mb-6">
+<section class="gap-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-5 w-full lg:pr-8 mb-6 container">
   @while(have_posts()) @php(the_post())
   @include('partials.content-search')
   @endwhile
