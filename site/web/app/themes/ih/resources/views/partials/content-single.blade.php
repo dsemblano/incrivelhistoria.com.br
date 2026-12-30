@@ -48,7 +48,7 @@
   </header>
 
   <div class="container mb-12">
-    <div class="bg-red-400 e-content flex flex-col justify-center gap-8 lg:flex-row lg:gap-x-12 landscape:flex-row">
+    <div class="e-content flex flex-col justify-center gap-8 lg:flex-row lg:gap-x-12 landscape:flex-row">
       <div class="prose prose-a:no-underline prose-figure:!m-0 xl:prose-lg 2xl:prose-xl w-full landscape:w-3/4 lg:w-3/4">
         @include('partials.readingtime')
 
