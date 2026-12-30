@@ -213,6 +213,16 @@
     font-family: var(--font-lato);
   }
 
+.nav-primary .menu-item-box:hover::before,
+.nav-primary .menu-item-box.is-active::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 4px;
+  background-color: #bb2649;
+}
+
   .wpp-post-title {
     margin-top: 0.5rem;
     font-size: 1rem;
