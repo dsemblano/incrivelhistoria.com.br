@@ -78,19 +78,19 @@
                     </a>
                   </h3>
 
-                  <p class="excerpt mb-3 hidden md:block">
+                  {{-- <p class="excerpt mb-3 hidden md:block">
                     <a class="postslinks" href="{{ get_permalink() }}">
                       {{ get_the_excerpt() }}
                     </a>
-                  </p>
+                  </p> --}}
                 </div>
               </div>
 
-              <p class="excerpt mt-2 md:hidden">
+              {{-- <p class="excerpt mt-2 md:hidden">
                 <a class="postslinks" href="{{ get_permalink() }}">
                   {{ get_the_excerpt() }}
                 </a>
-              </p>
+              </p> --}}
             </article>
           @endforeach
         </div>
