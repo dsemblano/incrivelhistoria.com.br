@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "844ee89026af7075aca0f3d018a74e11",
+    "content-hash": "6afce5918600516207023260488bfe2e",
     "packages": [
         {
             "name": "composer/installers",
@@ -1254,6 +1254,36 @@
                 "source": "https://plugins.svn.wordpress.org/enhanced-comment-validation"
             },
             "time": "2026-09-29T13:03:58+00:00"
+        },
+        {
+            "name": "wp-plugin/optimole-wp",
+            "version": "4.2.23",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/optimole-wp/",
+                "reference": "tags/4.2.23"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/optimole-wp.4.2.23.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "Optimole"
+                }
+            ],
+            "description": "Automatically optimize images with bulk compression, lazy loading, WebP/AVIF conversion & CloudFront image CDN. Boost Core Web Vitals & conversions.",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/optimole-wp/#developers",
+                "issues": "https://wordpress.org/support/plugin/optimole-wp",
+                "source": "https://plugins.svn.wordpress.org/optimole-wp"
+            },
+            "time": "2026-12-28T16:00:33+00:00"
         },
         {
             "name": "wp-plugin/reading-time-wp",

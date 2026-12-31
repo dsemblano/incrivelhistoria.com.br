@@ -7,7 +7,7 @@
 DEVDIR="web/app/uploads/"
 DEVSITE="http://incrivelhistoria.test/"
 
-PRODDIR="web@138.197.111.180:/srv/www/incrivelhistoria.com.br/shared/uploads/"
+PRODDIR="web@159.203.67.103:/srv/www/incrivelhistoria.com.br/shared/uploads/"
 PRODSITE="https://incrivelhistoria.com.br"
 
 STAGDIR="web@162.243.64.129:/srv/www/incrivelhistoria.com.br/shared/uploads/"

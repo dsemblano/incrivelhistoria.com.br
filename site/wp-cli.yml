@@ -9,4 +9,4 @@ server:
 @staging:
   ssh: web@162.243.64.129/srv/www/incrivelhistoria.com.br/current
 @production:
-  ssh: web@138.197.111.180/srv/www/incrivelhistoria.com.br/current
+  ssh: web@159.203.67.103/srv/www/incrivelhistoria.com.br/current

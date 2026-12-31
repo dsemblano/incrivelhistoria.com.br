@@ -45,6 +45,7 @@
     "wp-plugin/classic-editor": "^1.7",
     "wp-plugin/contextual-related-posts": "^4.7",
     "wp-plugin/enhanced-comment-validation": "^1.1",
+    "wp-plugin/optimole-wp": "^4.2",
     "wp-plugin/reading-time-wp": "^2.0",
     "wp-plugin/redirection": "^5.10",
     "wp-plugin/regenerate-thumbnails": "^3.1",
