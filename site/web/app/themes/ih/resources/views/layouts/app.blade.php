@@ -11,6 +11,7 @@
     <meta name="apple-mobile-web-app-title" content="IH site" />
     <link rel="manifest" href="/site.webmanifest" />
     @include('partials.gtaghead')
+    @include('partials.adsense')
     @php(do_action('get_header'))
     @php(wp_head())
 
