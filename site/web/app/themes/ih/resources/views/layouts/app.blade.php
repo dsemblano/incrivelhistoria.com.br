@@ -10,6 +10,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="IH site" />
     <link rel="manifest" href="/site.webmanifest" />
+    @include('partials.gtaghead')
     @php(do_action('get_header'))
     @php(wp_head())
 
@@ -18,7 +19,7 @@
 
 <body @php(body_class())>
     @php(wp_body_open())
-
+    @include('partials.gtagbody')
     <div id="app">
         <a class="sr-only focus:not-sr-only" href="#main">
             {{ __('Skip to content', 'sage') }}
