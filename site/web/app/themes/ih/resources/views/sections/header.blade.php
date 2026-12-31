@@ -115,23 +115,17 @@
 
     {{-- Drawer mobile --}}
     @if (!empty($primary_navigation))
-        <div
-    id="mobile-primary-menu"
-    x-show="mobileOpen"
-    x-trap.inert="mobileOpen"
-    x-cloak
-    class="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain touch-pan-y border-t border-neutral-200 bg-white xl:hidden"
->
+        <div id="mobile-primary-menu" x-show="mobileOpen" x-trap.inert="mobileOpen" x-cloak
+            class="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain touch-pan-y border-t border-neutral-200 bg-white xl:hidden">
             <div class="container py-3">
 
                 {!! wp_nav_menu([
                     'theme_location' => 'second_navigation',
                     'container' => 'ul',
-                    'menu_class' =>
-                        'pagemenumobile flex flex-col border-b border-solid border-gray-200 py-4 leading-loose text-ihcor',
+                    'menu_class' => 'pagemenumobile flex flex-col border-b border-solid border-gray-200 py-4 leading-loose text-ihcor',
                 ]) !!}
 
-                                <div class="relative mb-3">
+                <div class="relative mb-3">
                     @include('partials/inputsearch')
                 </div>
 
