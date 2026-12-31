@@ -98,7 +98,9 @@
                                     <a
                                         href="{{ get_permalink() }}"
                                         class="w-20 shrink-0"
-                                    >
+                                        aria-hidden="true"
+                                        tabindex="-1"
+                                        >
                                         {!! get_the_post_thumbnail(get_the_ID(), 'curiosidades_small', [
                                             'class' => 'block aspect-video w-full rounded object-cover shadow-sm',
                                         ]) !!}
