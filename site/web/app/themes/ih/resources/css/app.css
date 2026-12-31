@@ -213,15 +213,16 @@
     font-family: var(--font-lato);
   }
 
-.nav-primary .menu-item-box:hover::before,
-.nav-primary .menu-item-box.is-active::before {
+  /* Link hover vermelho, por enquanto não será usado em novo layout */
+/* .nav-primary .menu-item-box:hover::before,
+.nav-primary .menu-item-box.is-active::before, #mobile-categorias-menu li.current-menu-item a::before, {
   content: "";
   position: absolute;
   inset-block: 0;
   left: 0;
   width: 4px;
   background-color: #bb2649;
-}
+} */
 
   .wpp-post-title {
     margin-top: 0.5rem;
@@ -269,8 +270,9 @@
     padding: 0 0 1rem;
   }
 
-  .post .e-content a:not(.sidebar a, .crp_related a, .tags-posts a) {
-    text-decoration: underline;
+  .post .e-content a:not(.sidebar a, .crp_related a, .tags-posts a),
+  #footer ul li a {
+    text-decoration: underline; 
     color: var(--color-sky-600);
 
     &:hover {
@@ -428,6 +430,13 @@
     }
   }
 
+  /* Menu */
+.nav-primary, #mobile-categorias-menu {
+  ul li a {
+    font-weight: bold;
+  }
+}
+
   /* Footer */
   .sitemap-footer ul.sub-menu {
     padding-left: 1rem;
@@ -468,9 +477,14 @@
 
   .sitemap-footer,
   .widget_block h3,
-  .menu-categorias-menu-container > ul {
+  .menu-categorias-menu-container > ul, .menu-categorias-menu-container .sub-menu {
     > .menu-item > a {
       font-weight: 700;
+
+      &:hover {
+        text-decoration: underline;
+        color: var(--color-sky-600);
+      }
     }
   }
 
