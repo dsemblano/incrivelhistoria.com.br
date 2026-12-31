@@ -99,7 +99,7 @@
 
         {{-- Segundo menu e busca desktop --}}
         <div id="menupages" class="hidden xl:block">
-            <div class="flex flex-row items-center justify-end gap-6">
+            <div class="flex flex-row items-center justify-end gap-6 pb-2">
                 {!! wp_nav_menu([
                     'theme_location' => 'second_navigation',
                     'container' => 'ul',
@@ -118,9 +118,6 @@
         <div id="mobile-primary-menu" x-show="mobileOpen" x-trap.inert.noscroll="mobileOpen" x-cloak
             class="border-t border-neutral-200 bg-white xl:hidden">
             <div class="container py-3">
-                <div class="relative mb-3">
-                    @include('partials/inputsearch')
-                </div>
 
                 {!! wp_nav_menu([
                     'theme_location' => 'second_navigation',
@@ -128,6 +125,10 @@
                     'menu_class' =>
                         'pagemenumobile flex flex-col border-b border-solid border-gray-200 py-4 leading-loose text-ihcor',
                 ]) !!}
+
+                                <div class="relative mb-3">
+                    @include('partials/inputsearch')
+                </div>
 
                 <nav id="mobile-categorias-menu" aria-label="{{ $menuName }}">
                     <ul class="space-y-1">
