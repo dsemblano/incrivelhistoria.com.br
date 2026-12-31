@@ -1,4 +1,4 @@
-# Created by trellis-cli vcanary
+# Created by trellis-cli v1.21.0
 # Documentation: https://roots.io/trellis/docs/wordpress-sites/
 
 wordpress_sites:
@@ -6,15 +6,15 @@ wordpress_sites:
     site_hosts:
     - canonical: staging.incrivelhistoria.com.br
       # redirects:
-      # - www.incrivelhistoria.com.br
+      # - www.staging.incrivelhistoria.com.br
     local_path: ../site
-    branch: master
+    branch: dev
     repo: git@github.com:dsemblano/incrivelhistoria.com.br.git
     repo_subtree_path: site
     multisite:
       enabled: false
     ssl:
       enabled: true
-      provider: self-signed
+      provider: letsencrypt
     cache:
-      enabled: true
+      enabled: false

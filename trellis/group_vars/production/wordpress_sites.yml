@@ -1,4 +1,4 @@
-# Created by trellis-cli vcanary
+# Created by trellis-cli v1.21.0
 # Documentation: https://roots.io/trellis/docs/wordpress-sites/
 
 wordpress_sites:
@@ -8,7 +8,7 @@ wordpress_sites:
       redirects:
       - www.incrivelhistoria.com.br
     local_path: ../site
-    branch: master
+    branch: main
     repo: git@github.com:dsemblano/incrivelhistoria.com.br.git
     repo_subtree_path: site
     multisite:
