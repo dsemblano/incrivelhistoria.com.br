@@ -10,6 +10,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="IH site" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="google-adsense-account" content="ca-pub-4293030634290716">
     @include('partials.gtaghead')
     @include('partials.adsense')
     @php(do_action('get_header'))
